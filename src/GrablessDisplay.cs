@@ -6,6 +6,7 @@ namespace Celeste.Mod.ITJBingo;
 [Tracked]
 public class GrablessDisplay : Entity {
     private MTexture image;
+
     public GrablessDisplay() : base() {
         image = GFX.Gui["cs_variantmode"];
         Tag = Tags.HUD | Tags.Global | Tags.Persistent | Tags.PauseUpdate | Tags.TransitionUpdate;
@@ -16,7 +17,7 @@ public class GrablessDisplay : Entity {
 
     public override void Update() {
         base.Update();
-        if (global::Celeste.SaveData.Instance != null)
+        if (SaveData.Instance != null)
             Visible = SaveData.Instance.Assists.NoGrabbing && BingoModule.Settings.Enabled;
     }
 

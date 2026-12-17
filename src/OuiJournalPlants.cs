@@ -1,26 +1,20 @@
 ﻿using Microsoft.Xna.Framework;
 using Monocle;
-using System.Collections.Generic;
 
 namespace Celeste.Mod.ITJBingo;
 
-public class OuiJournalBinoculars : OuiJournalPage {
+public class OuiJournalPlants : OuiJournalPage {
     private Table table;
-    private List<Binoculars> binocularList;
+    private List<Plants> plantList;
 
-    public OuiJournalBinoculars(OuiJournal journal, List<Binoculars> binocs) : base(journal) {
+    public OuiJournalPlants(OuiJournal journal, List<Plants> plants) : base(journal) {
         PageTexture = "page";
-        binocularList = binocs;
-        table = new Table().AddColumn(new TextCell("RECORDS:\nBINOCULARS", new Vector2(1f, 0.5f), 0.7f, TextColor, 300f, false));
+        plantList = plants;
+        table = new Table().AddColumn(new TextCell("RECORDS:\nDISTINCT PLANTS", new Vector2(1f, 0.5f), 0.7f, TextColor, 300f, false));
         for (int i = 0; i < 3; i++) {
             table.AddColumn(new TextCell(Dialog.Clean("journal_mode_" + (AreaMode) i, null), TextJustify, 0.6f, TextColor, 240f, false));
         }
-        bool[] array = new bool[]
-        {
-                true,
-                true,
-                true
-        };
+        bool[] array = new bool[] { true, true, true };
         int[] array2 = new int[3];
         foreach (AreaStats areaStats in SaveData.Instance.Areas_Safe) {
             AreaData areaData = AreaData.Get(areaStats.ID_Safe);
@@ -34,9 +28,11 @@ public class OuiJournalBinoculars : OuiJournalPage {
                 Row row = table.AddRow();
                 row.Add(new TextCell(Dialog.Clean(areaData.Name, null), new Vector2(1f, 0.5f), 0.6f, TextColor, 0f, false));
                 for (int j = 0; j < 3; j++) {
-                    int num = CountBinoculars(areaStats.ID_Safe, j);
+                    int num = CountPlants(areaStats.SID, j);
                     bool flag2 = num > 0;
-                    if (flag2) {
+                    if (areaStats.SID.StartsWith("Into The Jungle/") && (areaStats.SID.EndsWith('3') || (areaStats.SID.EndsWith('4') && j != 2))) {
+                        row.Add(new TextCell("-", TextJustify, 0.5f, TextColor, 0f, false));
+                    } else if (flag2) {
                         row.Add(new TextCell(Dialog.Deaths(num), TextJustify, 0.5f, TextColor, 0f, false));
                         array2[j] += num;
                     } else {
@@ -70,42 +66,31 @@ public class OuiJournalBinoculars : OuiJournalPage {
         }
     }
 
-    private int CountBinoculars(int stage, int mode) {
-        int binocCount = 0;
-        foreach (Binoculars b in binocularList)
-            if (b.areaID == stage && b.areaMode == mode)
-                binocCount++;
-        return binocCount;
+    private int CountPlants(string stage, int mode) {
+        int plantCount = 0;
+        foreach (Plants b in plantList)
+            if (b.areaSID == stage && b.areaMode == mode)
+                plantCount++;
+        return plantCount;
     }
 
     public override void Redraw(VirtualRenderTarget buffer) {
         base.Redraw(buffer);
         Draw.SpriteBatch.Begin();
         table.Render(new Vector2(60f, 20f));
-        RenderStamps();
+        GFX.Game["ITJBingo/Bitey00"].DrawCentered(new Vector2(1250f, 810f), Color.White * 0.7f, 1f, 0.2f);
         Draw.SpriteBatch.End();
     }
 
-    internal static void RenderStamps() {
-        bool assistMode = SaveData.Instance.AssistMode;
-        if (assistMode) {
-            //GFX.Gui["fileselect/assist"].DrawCentered(new Vector2(1250f, 810f), Color.White * 0.5f, 1f, 0.2f);
-        }
-        bool cheatMode = SaveData.Instance.CheatMode;
-        if (cheatMode) {
-            //GFX.Gui["fileselect/cheatmode"].DrawCentered(new Vector2(1400f, 860f), Color.White * 0.5f, 1f, 0f);
-        }
-    }
-
     public static void Load() {
-        Everest.Events.Journal.OnEnter += BinocularJournal;
+        Everest.Events.Journal.OnEnter += PlantJournal;
     }
 
     public static void Unload() {
-        Everest.Events.Journal.OnEnter += BinocularJournal;
+        Everest.Events.Journal.OnEnter -= PlantJournal;
     }
 
-    public static void BinocularJournal(OuiJournal journal, Oui from) {
+    public static void PlantJournal(OuiJournal journal, Oui from) {
         if (!BingoModule.Settings.Enabled)
             return;
         int newIndex = 2;
@@ -113,7 +98,7 @@ public class OuiJournalBinoculars : OuiJournalPage {
             if (page.PageIndex >= newIndex)
                 page.PageIndex++;
         }
-        OuiJournalBinoculars newPage = new OuiJournalBinoculars(journal, BingoModule.SaveData.BinocularsList);
+        OuiJournalPlants newPage = new OuiJournalPlants(journal, BingoModule.SaveData.PlantsList);
         newPage.PageIndex = newIndex;
         journal.Pages.Insert(newIndex, newPage);
     }

@@ -29,7 +29,6 @@ public static class Variants {
                 Audio.Play("event:/ui/main/button_back");
                 self.Paused = false;
                 Engine.FreezeTimer = .15f;
-                //typeof(Level).GetField("unpauseTimer", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(self, .15f);
                 menu.Close();
             };
             self.Add(menu);

@@ -1,81 +1,127 @@
-﻿using FMOD.Studio;
-using Microsoft.Xna.Framework;
-using System.Collections.Generic;
+﻿using Monocle;
+using MonoMod.Utils;
 
 namespace Celeste.Mod.ITJBingo;
 
 public static class ExtraCounters {
     public static void Load() {
-        On.Celeste.Audio.Play_string_Vector2 += BinoHud;
-        On.Celeste.Seeker.RegenerateBegin += RegenerateBegin;
-        On.Celeste.AngryOshiro.HurtBegin += HurtBegin;
-        On.Celeste.Snowball.OnPlayerBounce += OnPlayerBounce2;
-        On.Celeste.Key.OnPlayer += TrackKeys;
+        On.Celeste.Lookout.Interact += CountBino;
+        On.Celeste.PlayerCollider.Check += CountPlant;
+        On.Celeste.Actor.MoveH += CountPotH;
+        On.Celeste.Actor.MoveV += CountPotV;
+        On.Monocle.Entity.Update += CountComf;
+        On.Celeste.Strawberry.OnCollect += CountStrawberry;
     }
 
     public static void Unload() {
-        On.Celeste.Audio.Play_string_Vector2 -= BinoHud;
-        On.Celeste.Seeker.RegenerateBegin -= RegenerateBegin;
-        On.Celeste.AngryOshiro.HurtBegin -= HurtBegin;
-        On.Celeste.Snowball.OnPlayerBounce -= OnPlayerBounce2;
-        On.Celeste.Key.OnPlayer -= TrackKeys;
+        On.Celeste.Lookout.Interact -= CountBino;
+        On.Celeste.PlayerCollider.Check -= CountPlant;
+        On.Celeste.Actor.MoveH -= CountPotH;
+        On.Celeste.Actor.MoveV -= CountPotV;
+        On.Monocle.Entity.Update -= CountComf;
+        On.Celeste.Strawberry.OnCollect -= CountStrawberry;
     }
 
-    private static EventInstance BinoHud(On.Celeste.Audio.orig_Play_string_Vector2 orig, string path, Vector2 position) {
+    private static void CountBino(On.Celeste.Lookout.orig_Interact orig, Lookout bino, Player player) {
         List<Binoculars> binos = BingoModule.SaveData.BinocularsList;
-        AreaKey area = BingoModule.CurrentLevel.Session.Area;
-        string level = Celeste.Instance.AutoSplitterInfo.Level;
-
-        if (path == "event:/game/general/lookout_use") {
-            bool matchFound = false;
-            foreach (Binoculars b in binos) {
-                if (b.areaID == area.ID && b.areaMode == (int) area.Mode && b.pos.Equals(position)) {
-                    matchFound = true;
-                    break;
-                }
-            }
-            if (!matchFound) {
-                binos.Add(new Binoculars(area, level, position));
-            } else if (BingoModule.Settings.UnCollect) {
-                binos.Remove(new Binoculars(area, level, position));
-            }
-        }
-        return orig(path, position);
-    }
-
-    private static void RegenerateBegin(On.Celeste.Seeker.orig_RegenerateBegin orig, Seeker seeker) {
-
-        BingoModule.SaveData.SeekersHit++;
-        orig(seeker);
-    }
-
-    private static void HurtBegin(On.Celeste.AngryOshiro.orig_HurtBegin orig, AngryOshiro oshiro) {
-        BingoModule.SaveData.OshiroHits++;
-        orig(oshiro);
-    }
-
-    private static void OnPlayerBounce2(On.Celeste.Snowball.orig_OnPlayerBounce orig, Snowball snowball, Player player) {
-        BingoModule.SaveData.SnowballHits++;
-        orig(snowball, player);
-    }
-
-    private static void TrackKeys(On.Celeste.Key.orig_OnPlayer orig, Key self, Player player) {
-        orig(self, player);
-
-        AreaKey area = BingoModule.CurrentLevel.Session.Area;
-        List<Keys> keys = BingoModule.SaveData.KeysList;
+        AreaKey area = bino.SceneAs<Level>().Session.Area;
 
         bool matchFound = false;
-        foreach (Keys k in keys) {
-            if (k.areaID == area.ID && k.areaMode == (int) area.Mode && k.entity.Key == self.ID.Key) {
+        foreach (Binoculars b in binos) {
+            if (b.Equal(area, bino.SourceId)) {
                 matchFound = true;
                 break;
             }
         }
         if (!matchFound) {
-            keys.Add(new Keys(area, self.ID));
-        } else if (BingoModule.Settings.UnCollect) {
-            keys.Remove(new Keys(area, self.ID));
+            binos.Add(new Binoculars(area, bino.SourceId));
         }
+
+        orig(bino, player);
+    }
+
+    private static bool CountPlant(On.Celeste.PlayerCollider.orig_Check orig, PlayerCollider collider, Player player) {
+        bool result = orig(collider, player);
+
+        if (result && collider.Entity?.Collider == null && collider?.Entity?.GetType().ToString() == "Celeste.Mod.JungleHelper.Entities.PredatorPlant") {
+            BingoModule.SaveData.PlantsHit++;
+
+            List<Plants> plants = BingoModule.SaveData.PlantsList;
+            AreaKey area = player.SceneAs<Level>().Session.Area;
+
+            bool matchFound = false;
+            foreach (Plants b in plants) {
+                if (b.Equal(area, collider.Entity.SourceId)) {
+                    matchFound = true;
+                    break;
+                }
+            }
+            if (!matchFound) {
+                plants.Add(new Plants(area, collider.Entity.SourceId));
+            }
+        }
+
+        return result;
+    }
+
+    private static bool CountPotH(On.Celeste.Actor.orig_MoveH orig, Actor pot, float dist, Collision onCollide, Solid pusher) {
+        bool canBreak = pot.GetType().ToString() == "Celeste.Mod.JungleHelper.Entities.BreakablePot" && !DynamicData.For(pot).Get<bool>("broken");
+
+        bool result = orig(pot, dist, onCollide, pusher);
+
+        if (canBreak && DynamicData.For(pot).Get<bool>("broken")) {
+            BingoModule.SaveData.PotsSmashed++;
+        }
+
+        return result;
+    }
+
+    private static bool CountPotV(On.Celeste.Actor.orig_MoveV orig, Actor pot, float dist, Collision onCollide, Solid pusher) {
+        bool canBreak = pot.GetType().ToString() == "Celeste.Mod.JungleHelper.Entities.BreakablePot" && !DynamicData.For(pot).Get<bool>("broken");
+
+        bool result = orig(pot, dist, onCollide, pusher);
+
+        if (canBreak && DynamicData.For(pot).Get<bool>("broken")) {
+            BingoModule.SaveData.PotsSmashed++;
+        }
+
+        return result;
+    }
+
+    private static void CountComf(On.Monocle.Entity.orig_Update orig, Entity trigger) {
+        orig(trigger);
+
+        if (trigger is MiniTextboxTrigger
+            && trigger.CollideFirst<Player>() is Player player
+            && !player.CanUnDuck
+            && player.OnGround(3)) {
+
+            List<Comfs> comfs = BingoModule.SaveData.ComfsList;
+            AreaKey area = player.SceneAs<Level>().Session.Area;
+
+            bool matchFound = false;
+            foreach (Comfs b in comfs) {
+                if (b.Equal(area, trigger.SourceId)) {
+                    matchFound = true;
+                    break;
+                }
+            }
+            if (!matchFound) {
+                comfs.Add(new Comfs(area, trigger.SourceId));
+            }
+        }
+    }
+
+    private static void CountStrawberry(On.Celeste.Strawberry.orig_OnCollect orig, Strawberry berry) {
+        if (!berry.collected && !SaveData.Instance.CheckStrawberry(berry.SourceId)) {
+            if (berry.SourceData.Bool("winged")) {
+                BingoModule.SaveData.WingedBerries++;
+            }
+            if ((berry.SourceData.Nodes?.Length ?? 0) > 0) {
+                BingoModule.SaveData.SeededBerries++;
+            }
+        }
+
+        orig(berry);
     }
 }

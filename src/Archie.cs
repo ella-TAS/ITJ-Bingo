@@ -18,11 +18,11 @@ public class Archie : Entity {
     }
 
     public Archie() : base() {
-        base.Tag = Tags.Global | Tags.PauseUpdate | Tags.HUD | Tags.FrozenUpdate;
+        Tag = Tags.Global | Tags.PauseUpdate | Tags.HUD | Tags.FrozenUpdate;
         //base.Depth = -1000000;
-        base.Add(icon = new Image(GFX.Game["ARCHIE"]));
+        Add(icon = new Image(GFX.Game["ITJBingo/ARCHIE"]));
         icon.Visible = true;
-        base.Add(new Coroutine(Routine(), true) { UseRawDeltaTime = true });
+        Add(new Coroutine(Routine(), true) { UseRawDeltaTime = true });
     }
 
     private IEnumerator Routine() {
@@ -52,13 +52,12 @@ public class Archie : Entity {
     private Image icon;
 
     private static IEnumerator SHOWBINGO(On.Celeste.LevelExit.orig_Routine orig, LevelExit exit) {
-        LevelExit.Mode mode = (LevelExit.Mode) BingoUtils.GetInstanceField(typeof(LevelExit), exit, "mode");
+        LevelExit.Mode mode = exit.mode;
         if (!BingoModule.Settings.Enabled || !BingoModule.Settings.SkipChapterComplete || mode != LevelExit.Mode.CompletedInterlude || SaveData.Instance.CurrentSession.Area.ID == 0) {
             yield return new SwapImmediately(orig(exit));
         } else {
-
             exit.Add(new Archie());
-            while ((float) BingoUtils.GetInstanceField(typeof(LevelExit), exit, "timer") < CHAPTER_END_DELAY) {
+            while (exit.timer < CHAPTER_END_DELAY) {
                 yield return null;
             }
             yield return new SwapImmediately(orig(exit));

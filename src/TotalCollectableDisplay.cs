@@ -39,7 +39,7 @@ class TotalCollectableDisplay : Entity {
         if (flag) {
             strawberriesUpdateTimer = 0.4f;
         }
-        Level level = base.Scene as Level;
+        Level level = (Scene as Level)!;
         bool flag2 = check() != collectables.Amount || strawberriesUpdateTimer > 0f || strawberriesWaitTimer > 0f || (level.Paused && level.PauseMainMenuOpen);
         if (flag2) {
             DrawLerp = Calc.Approach(DrawLerp, 1f, 1.2f * Engine.RawDeltaTime);

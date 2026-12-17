@@ -2,7 +2,7 @@
     "Log with Logger": {
         "scope": "csharp",
         "prefix": "log",
-        "body": "Logger.Info(\"ITJBingo\", $0);",
+        "body": "Logger.Debug(\"ITJBingo\", $0);",
         "description": "Log output to console"
     },
     "Player from Tracker": {

@@ -1,6 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
 using Monocle;
-using System;
 
 namespace Celeste.Mod.ITJBingo;
 
@@ -96,7 +95,7 @@ public class CollectableCounter : Component {
         }
     }
 
-    public static float FullHeight => Math.Max(ActiveFont.LineHeight, (float) GFX.Gui["collectables/strawberry"].Height);
+    public static float FullHeight => Math.Max(ActiveFont.LineHeight, GFX.Gui["collectables/strawberry"].Height);
 
     private void UpdateStrings() {
         sAmount = amount.ToString();
@@ -132,23 +131,19 @@ public class CollectableCounter : Component {
         string text = showOutOf ? sOutOf : "";
         float num = ActiveFont.Measure(sAmount).X;
         float num2 = ActiveFont.Measure(text).X;
-        float num3 = 62f + (float) x.Width + 2f + num + num2;
+        float num3 = 62f + x.Width + 2f + num + num2;
         Color color = Color;
-        bool flag = flashTimer > 0f && base.Scene != null && base.Scene.BetweenRawInterval(0.05f);
+        bool flag = flashTimer > 0f && Scene != null && Scene.BetweenRawInterval(0.05f);
         if (flag) {
-            color = CollectableCounter.FlashColor;
+            color = FlashColor;
         }
         bool centeredX = CenteredX;
         if (centeredX) {
             value -= vector * (num3 / 2f) * Scale;
         }
-        //string id =  graphicID;
-        //File.AppendAllText(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) + "\\log.txt", Scale * (85f / (float)(graphicID.Height)) + "\n" + graphicID.Height + "\n" + graphicID.Height * Scale * (85f / (float)(graphicID.Height)) + "\n\n");
-        //graphicID.DrawCentered(value + vector * 60f * 0.5f * Scale, Color.White, Scale);
-        float Scale2 = Scale * (78f / (float) graphicID.Height);
-        //graphicID.DrawCentered(value + vector * 60f * 0.5f * Scale , Color.White, Scale * (85f / (float)(graphicID.Height)));
+        float Scale2 = Scale * (78f / graphicID.Height);
         graphicID.DrawCentered(value + vector * 60f * 0.5f * Scale, Color.White, Scale2);
-        x.DrawCentered(value + vector * (62f + (float) x.Width * 0.5f) * Scale + value2 * 2f * Scale, color, Scale);
+        x.DrawCentered(value + vector * (62f + x.Width * 0.5f) * Scale + value2 * 2f * Scale, color, Scale);
         ActiveFont.DrawOutline(sAmount, value + vector * (num3 - num2 - num * 0.5f) * Scale + value2 * (wiggler.Value * 18f) * Scale, new Vector2(0.5f, 0.5f), Vector2.One * Scale, color, Stroke, Color.Black);
         bool flag2 = text != "";
         if (flag2) {
@@ -156,5 +151,5 @@ public class CollectableCounter : Component {
         }
     }
 
-    public Vector2 RenderPosition => (((base.Entity != null) ? base.Entity.Position : Vector2.Zero) + Position).Round();
+    public Vector2 RenderPosition => ((Entity?.Position ?? Vector2.Zero) + Position).Round();
 }
