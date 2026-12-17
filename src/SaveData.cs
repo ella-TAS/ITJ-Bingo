@@ -1,0 +1,42 @@
+﻿using Microsoft.Xna.Framework;
+using System.Collections.Generic;
+
+namespace Celeste.Mod.ITJBingo;
+
+public class BingoSaveData : EverestModuleSaveData {
+    public ProgressionType CustomProgression = ProgressionType.None;
+    public int SeekersHit = 0;
+    public int OshiroHits = 0;
+    public int SnowballHits = 0;
+    public int SkipUsed = -1;
+    public List<Binoculars> BinocularsList = new List<Binoculars>();
+    public List<Keys> KeysList = new List<Keys>();
+    public List<int> ClearedAreas = new List<int>();
+    public List<int> EnteredAreas = new List<int>(); //need to implement filling this
+}
+
+public struct Binoculars {
+    public int areaID;
+    public int areaMode;
+    public string level;
+    public Vector2 pos;
+
+    public Binoculars(AreaKey lv, string levelname, Vector2 myPos) {
+        areaID = lv.ID;
+        areaMode = (int) lv.Mode;
+        pos = myPos;
+        level = levelname;
+    }
+}
+
+public struct Keys {
+    public int areaID;
+    public int areaMode;
+    public EntityID entity;
+
+    public Keys(AreaKey lv, EntityID entity) {
+        areaID = lv.ID;
+        areaMode = (int) lv.Mode;
+        this.entity = entity;
+    }
+}

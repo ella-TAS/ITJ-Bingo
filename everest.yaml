@@ -1,6 +1,6 @@
-- Name: BingoUI
-  Version: 1.2.14
-  DLL: BingoUI.dll
+- Name: ITJBingo
+  Version: 0.0.1
+  DLL: ITJBingo.dll
   Dependencies:
     - Name: Everest
-      Version: 1.2781.0
+      Version: 1.6771.0
