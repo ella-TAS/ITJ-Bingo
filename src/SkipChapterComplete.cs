@@ -18,34 +18,34 @@ public class Archie : Entity {
     }
 
     public Archie() : base() {
-        base.Tag = (Tags.Global | Tags.PauseUpdate | Tags.HUD | Tags.FrozenUpdate);
+        base.Tag = Tags.Global | Tags.PauseUpdate | Tags.HUD | Tags.FrozenUpdate;
         //base.Depth = -1000000;
-        base.Add(this.icon = new Image(GFX.Game["ARCHIE"]));
-        this.icon.Visible = true;
-        base.Add(new Coroutine(this.Routine(), true) { UseRawDeltaTime = true });
+        base.Add(icon = new Image(GFX.Game["ARCHIE"]));
+        icon.Visible = true;
+        base.Add(new Coroutine(Routine(), true) { UseRawDeltaTime = true });
     }
 
     private IEnumerator Routine() {
-        this.icon.Visible = true;
+        icon.Visible = true;
 
         float opacity = 1f;
 
         yield return CHAPTER_END_DELAY;
 
         while (opacity > 0) {
-            this.icon.SetColor(Color.White * opacity);
+            icon.SetColor(Color.White * opacity);
             opacity -= .05f;
             yield return null;
         }
-        this.icon.Visible = false;
-        this.RemoveSelf();
+        icon.Visible = false;
+        RemoveSelf();
 
         yield break;
     }
 
     public override void Render() {
-        this.icon.CenterOrigin();
-        this.icon.Position = new Vector2(960f, 540f);
+        icon.CenterOrigin();
+        icon.Position = new Vector2(960f, 540f);
         base.Render();
     }
 
@@ -70,5 +70,4 @@ public class Archie : Entity {
             mode = LevelExit.Mode.CompletedInterlude;
         orig(self, mode, session, snow);
     }
-
 }

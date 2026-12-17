@@ -1,5 +1,6 @@
 ﻿using FMOD.Studio;
 using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 
 namespace Celeste.Mod.ITJBingo;
 
@@ -21,9 +22,9 @@ public static class ExtraCounters {
     }
 
     private static EventInstance BinoHud(On.Celeste.Audio.orig_Play_string_Vector2 orig, string path, Vector2 position) {
-        var binos = BingoModule.SaveData.BinocularsList;
-        var area = BingoModule.CurrentLevel.Session.Area;
-        var level = Celeste.Instance.AutoSplitterInfo.Level;
+        List<Binoculars> binos = BingoModule.SaveData.BinocularsList;
+        AreaKey area = BingoModule.CurrentLevel.Session.Area;
+        string level = Celeste.Instance.AutoSplitterInfo.Level;
 
         if (path == "event:/game/general/lookout_use") {
             bool matchFound = false;
@@ -61,8 +62,8 @@ public static class ExtraCounters {
     private static void TrackKeys(On.Celeste.Key.orig_OnPlayer orig, Key self, Player player) {
         orig(self, player);
 
-        var area = BingoModule.CurrentLevel.Session.Area;
-        var keys = BingoModule.SaveData.KeysList;
+        AreaKey area = BingoModule.CurrentLevel.Session.Area;
+        List<Keys> keys = BingoModule.SaveData.KeysList;
 
         bool matchFound = false;
         foreach (Keys k in keys) {

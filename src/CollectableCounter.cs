@@ -29,23 +29,23 @@ public class CollectableCounter : Component {
     private int playSound;
 
     public CollectableCounter(bool centeredX, int amount, int sound, MTexture graphic, int outOf = 0, bool showOutOf = false) : base(true, true) {
-        this.Golden = false;
-        this.CanWiggle = true;
-        this.Scale = 1f;
-        this.Stroke = 2f;
-        this.Rotation = 0f;
-        this.Color = Color.White;
-        this.OutOfColor = Color.LightGray;
+        Golden = false;
+        CanWiggle = true;
+        Scale = 1f;
+        Stroke = 2f;
+        Rotation = 0f;
+        Color = Color.White;
+        OutOfColor = Color.LightGray;
         this.outOf = -1;
-        this.CenteredX = centeredX;
+        CenteredX = centeredX;
         this.amount = amount;
         this.outOf = outOf;
         this.showOutOf = showOutOf;
-        this.UpdateStrings();
-        this.wiggler = Wiggler.Create(0.5f, 3f, null, false, false);
-        this.wiggler.StartZero = true;
-        this.wiggler.UseRawDeltaTime = true;
-        this.x = GFX.Gui["x"];
+        UpdateStrings();
+        wiggler = Wiggler.Create(0.5f, 3f, null, false, false);
+        wiggler.StartZero = true;
+        wiggler.UseRawDeltaTime = true;
+        x = GFX.Gui["x"];
         playSound = sound;
         graphicID = graphic;
     }
@@ -53,9 +53,7 @@ public class CollectableCounter : Component {
 
 
     public int Amount {
-        get {
-            return amount;
-        }
+        get => amount;
         set {
             bool flag = amount != value;
             bool flag2 = amount < value && playSound >= 1;
@@ -80,9 +78,7 @@ public class CollectableCounter : Component {
     }
 
     public int OutOf {
-        get {
-            return outOf;
-        }
+        get => outOf;
         set {
             outOf = value;
             UpdateStrings();
@@ -90,9 +86,7 @@ public class CollectableCounter : Component {
     }
 
     public bool ShowOutOf {
-        get {
-            return showOutOf;
-        }
+        get => showOutOf;
         set {
             bool flag = showOutOf != value;
             if (flag) {
@@ -102,11 +96,7 @@ public class CollectableCounter : Component {
         }
     }
 
-    public float FullHeight {
-        get {
-            return Math.Max(ActiveFont.LineHeight, (float) GFX.Gui["collectables/strawberry"].Height);
-        }
-    }
+    public static float FullHeight => Math.Max(ActiveFont.LineHeight, (float) GFX.Gui["collectables/strawberry"].Height);
 
     private void UpdateStrings() {
         sAmount = amount.ToString();
@@ -155,7 +145,7 @@ public class CollectableCounter : Component {
         //string id =  graphicID;
         //File.AppendAllText(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) + "\\log.txt", Scale * (85f / (float)(graphicID.Height)) + "\n" + graphicID.Height + "\n" + graphicID.Height * Scale * (85f / (float)(graphicID.Height)) + "\n\n");
         //graphicID.DrawCentered(value + vector * 60f * 0.5f * Scale, Color.White, Scale);
-        float Scale2 = Scale * (78f / (float) (graphicID.Height));
+        float Scale2 = Scale * (78f / (float) graphicID.Height);
         //graphicID.DrawCentered(value + vector * 60f * 0.5f * Scale , Color.White, Scale * (85f / (float)(graphicID.Height)));
         graphicID.DrawCentered(value + vector * 60f * 0.5f * Scale, Color.White, Scale2);
         x.DrawCentered(value + vector * (62f + (float) x.Width * 0.5f) * Scale + value2 * 2f * Scale, color, Scale);
@@ -166,9 +156,5 @@ public class CollectableCounter : Component {
         }
     }
 
-    public Vector2 RenderPosition {
-        get {
-            return (((base.Entity != null) ? base.Entity.Position : Vector2.Zero) + Position).Round();
-        }
-    }
+    public Vector2 RenderPosition => (((base.Entity != null) ? base.Entity.Position : Vector2.Zero) + Position).Round();
 }

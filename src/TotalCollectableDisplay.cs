@@ -26,7 +26,7 @@ class TotalCollectableDisplay : Entity {
         baseYpos = Ypos;
         Depth = -100;
         check = del;
-        Tag = (Tags.HUD | Tags.PauseUpdate | Tags.Persistent | Tags.TransitionUpdate);
+        Tag = Tags.HUD | Tags.PauseUpdate | Tags.Persistent | Tags.TransitionUpdate;
         bg = GFX.Gui["strawberryCountBG"];
         Add(collectables = new CollectableCounter(false, check(), playSound, graphic, 0, false));
     }
@@ -86,11 +86,11 @@ class TotalCollectableDisplay : Entity {
             }
             Y = Calc.Approach(Y, num, Engine.DeltaTime * 800f);
         }
-        Visible = (DrawLerp > 0f);
+        Visible = DrawLerp > 0f;
     }
 
     public override void Render() {
-        Vector2 vector = Vector2.Lerp(new Vector2((float) (-(float) bg.Width), Y), new Vector2(32f, Y), Ease.CubeOut(DrawLerp));
+        Vector2 vector = Vector2.Lerp(new Vector2((float) -(float) bg.Width, Y), new Vector2(32f, Y), Ease.CubeOut(DrawLerp));
         vector = vector.Round();
         bg.DrawJustified(vector + new Vector2(-96, 12f), new Vector2(0f, 0.5f));
         collectables.Position = vector + new Vector2(0f, -Y);

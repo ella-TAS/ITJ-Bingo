@@ -1,7 +1,6 @@
 ﻿using MonoMod.Cil;
 using MonoMod.RuntimeDetour;
 using MonoMod.Utils;
-using System;
 using System.Reflection;
 using static Monocle.MInput;
 
@@ -23,7 +22,7 @@ public static class SkipTallyWithConfirm {
         ILCursor cursor = new ILCursor(il);
 
         if (cursor.TryGotoNext(MoveType.After, instr => instr.MatchCallvirt<KeyboardData>("Pressed"))) {
-            cursor.EmitDelegate<Func<bool, bool>>(checkConfirm);
+            cursor.EmitDelegate(checkConfirm);
         }
     }
 

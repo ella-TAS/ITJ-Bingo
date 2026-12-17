@@ -20,11 +20,11 @@ public static class Variants {
             menu.Add(new TextMenu.OnOff(Dialog.Clean("MENU_VARIANT_NOGRABBING", null), SaveData.Instance.Assists.NoGrabbing).Change(delegate (bool on) {
                 SaveData.Instance.Assists.NoGrabbing = on;
             }));
-            menu.OnESC = (menu.OnCancel = delegate () {
+            menu.OnESC = menu.OnCancel = delegate () {
                 Audio.Play("event:/ui/main/button_back");
                 self.Pause(returnIndex, minimal, false);
                 menu.Close();
-            });
+            };
             menu.OnPause = delegate () {
                 Audio.Play("event:/ui/main/button_back");
                 self.Paused = false;
@@ -37,5 +37,4 @@ public static class Variants {
         }
         orig(self, returnIndex, minimal);
     }
-
 }

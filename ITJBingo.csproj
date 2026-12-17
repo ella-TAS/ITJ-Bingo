@@ -13,7 +13,7 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <NoWarn>IDE0028;IDE0090;IDE0130;IDE0180;IDE0220;IDE0290;IDE0300;IDE1006;RCS1194</NoWarn>
+        <NoWarn>IDE0028;IDE0090;IDE0130;IDE0180;IDE0220;IDE0290;IDE0300;IDE1006;RCS1194;CA2211</NoWarn>
     </PropertyGroup>
 
     <!--Disable "Copy Local" for all references-->

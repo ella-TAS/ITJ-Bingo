@@ -52,8 +52,8 @@ public class BingoModule : EverestModule {
     public override void CreateModMenuSection(TextMenu menu, bool inGame, EventInstance snapshot) {
         base.CreateModMenuSection(menu, inGame, snapshot);
 
-        foreach (var item in menu.Items) {
-            if (!(item is TextMenu.Slider btn) || !btn.Label.StartsWith(Dialog.Clean("modoptions_bingo_customprogression"))) {
+        foreach (TextMenu.Item item in menu.Items) {
+            if (item is not TextMenu.Slider btn || !btn.Label.StartsWith(Dialog.Clean("modoptions_bingo_customprogression"))) {
                 continue;
             }
 
@@ -61,14 +61,12 @@ public class BingoModule : EverestModule {
                 HeightExtra = 17f,
                 Offset = new Vector2(30, -5),
             };
-            var origAction = btn.OnValueChange;
+            Action<int> origAction = btn.OnValueChange;
             btn.OnValueChange = (newValue) => {
-                if (origAction != null) {
-                    origAction(newValue);
-                }
-                this.SetFlavorText(messageHeader, (ProgressionType) Enum.GetValues(typeof(ProgressionType)).GetValue(newValue));
+                origAction?.Invoke(newValue);
+                SetFlavorText(messageHeader, (ProgressionType) Enum.GetValues(typeof(ProgressionType)).GetValue(newValue));
             };
-            this.SetFlavorText(messageHeader, (ProgressionType) Enum.GetValues(typeof(ProgressionType)).GetValue(btn.Index));
+            SetFlavorText(messageHeader, (ProgressionType) Enum.GetValues(typeof(ProgressionType)).GetValue(btn.Index));
 
             menu.Insert(menu.Items.IndexOf(item) + 1, messageHeader);
             btn.OnEnter = () => messageHeader.FadeVisible = true;
@@ -77,14 +75,14 @@ public class BingoModule : EverestModule {
         }
     }
 
-    private void SetFlavorText(TextMenuExt.EaseInSubHeaderExt label, ProgressionType flavor) {
-        var words = Dialog.Clean($"bingoui_progression_{flavor.ToString()}").Split(' ');
+    private static void SetFlavorText(TextMenuExt.EaseInSubHeaderExt label, ProgressionType flavor) {
+        string[] words = Dialog.Clean($"bingoui_progression_{flavor.ToString()}").Split(' ');
         var line = new List<string>();
-        var lineWidth = 0;
-        var text = "";
-        foreach (var word in words) {
+        int lineWidth = 0;
+        string text = "";
+        foreach (string word in words) {
             line.Add(word);
-            var wordMeasure = ActiveFont.Measure(word);
+            Vector2 wordMeasure = ActiveFont.Measure(word);
             lineWidth += (int) wordMeasure.X + 10;
             if (lineWidth > 1300) {
                 text += string.Join(" ", line) + "\n";
@@ -116,7 +114,7 @@ public class BingoModule : EverestModule {
         }
 
         BingoCounting.DestroyDisplayEntities();
-        var grabless = CurrentLevel.Tracker.GetEntity<GrablessDisplay>();
+        GrablessDisplay grabless = CurrentLevel.Tracker.GetEntity<GrablessDisplay>();
         if (grabless != null) {
             CurrentLevel.Remove(grabless);
         }
@@ -135,7 +133,7 @@ public class BingoModule : EverestModule {
         }
     }
 
-    private void UnloadLevel(On.Celeste.Level.orig_UnloadLevel orig, Level level) {
+    private static void UnloadLevel(On.Celeste.Level.orig_UnloadLevel orig, Level level) {
         orig(level);
         CurrentLevel = null;
     }

@@ -14,8 +14,8 @@ public static class UnCollect {
 	}
 
 	private static void UnGetCassette(On.Celeste.SaveData.orig_RegisterCassette orig, SaveData self, AreaKey area) {
-		var areaModeStats = self.Areas[area.ID];
-		var unget = BingoModule.Settings.UnCollect && areaModeStats.Cassette;
+		AreaStats areaModeStats = self.Areas[area.ID];
+		bool unget = BingoModule.Settings.UnCollect && areaModeStats.Cassette;
 		orig(self, area);
 		if (unget) {
 			areaModeStats.Cassette = false;
@@ -23,8 +23,8 @@ public static class UnCollect {
 	}
 
 	private static void UnGetHeart(On.Celeste.SaveData.orig_RegisterHeartGem orig, SaveData self, AreaKey area) {
-		var areaModeStats = self.Areas[area.ID].Modes[(int) area.Mode];
-		var unget = BingoModule.Settings.UnCollect && areaModeStats.HeartGem;
+		AreaModeStats areaModeStats = self.Areas[area.ID].Modes[(int) area.Mode];
+		bool unget = BingoModule.Settings.UnCollect && areaModeStats.HeartGem;
 		orig(self, area);
 		if (unget) {
 			areaModeStats.HeartGem = false;
@@ -32,8 +32,8 @@ public static class UnCollect {
 	}
 
 	private static void UnGetStrawberry(On.Celeste.SaveData.orig_AddStrawberry_AreaKey_EntityID_bool orig, SaveData self, AreaKey area, EntityID strawberry, bool golden) {
-		var areaModeStats = self.Areas[area.ID].Modes[(int) area.Mode];
-		var unget = BingoModule.Settings.UnCollect && areaModeStats.Strawberries.Contains(strawberry);
+		AreaModeStats areaModeStats = self.Areas[area.ID].Modes[(int) area.Mode];
+		bool unget = BingoModule.Settings.UnCollect && areaModeStats.Strawberries.Contains(strawberry);
 		orig(self, area, strawberry, golden);
 		if (unget) {
 			areaModeStats.Strawberries.Remove(strawberry);

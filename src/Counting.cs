@@ -1,7 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Monocle;
 using MonoMod.Cil;
-using System;
 using System.Collections.Generic;
 
 namespace Celeste.Mod.ITJBingo;
@@ -39,8 +38,8 @@ public static class BingoCounting {
     }
 
     public static void DestroyDisplayEntities() {
-        var entities = BingoModule.CurrentLevel.Tracker.GetEntities<TotalCollectableDisplay>();
-        foreach (var entity in entities) {
+        List<Entity> entities = BingoModule.CurrentLevel.Tracker.GetEntities<TotalCollectableDisplay>();
+        foreach (Entity entity in entities) {
             BingoModule.CurrentLevel.Remove(entity);
         }
         BingoModule.CurrentLevel.Add(BingoModule.CurrentLevel.strawberriesDisplay);
@@ -226,7 +225,7 @@ public static class BingoCounting {
         ILCursor cursor = new ILCursor(il);
 
         if (cursor.TryGotoNext(MoveType.After, instr => instr.MatchLdfld<SaveData>("DebugMode")))
-            cursor.EmitDelegate<Func<bool, bool>>(CheckDrawCheckpoint);
+            cursor.EmitDelegate(CheckDrawCheckpoint);
     }
 
     private static bool CheckDrawCheckpoint(bool a) {

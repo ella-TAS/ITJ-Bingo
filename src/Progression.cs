@@ -63,8 +63,8 @@ public static class CustomProgression {
         }
 
         var modes = (IList) BingoUtils.GetInstanceField(typeof(OuiChapterPanel), self, "modes");
-        var mode = modes[option];
-        var id = (string) BingoUtils.GetInstanceField(typeof(OuiChapterPanel).GetNestedType("Option", BindingFlags.NonPublic), mode, "ID");
+        object mode = modes[option];
+        string id = (string) BingoUtils.GetInstanceField(typeof(OuiChapterPanel).GetNestedType("Option", BindingFlags.NonPublic), mode, "ID");
         switch (id) {
         case "A":
             self.Area.Mode = AreaMode.Normal;
@@ -101,8 +101,8 @@ public static class CustomProgression {
         }
 
         var modes = (IList) BingoUtils.GetInstanceField(typeof(OuiChapterPanel), self, "modes");
-        for (var i = 0; i < modes.Count; i++) {
-            var id = (string) BingoUtils.GetInstanceField(typeof(OuiChapterPanel).GetNestedType("Option", BindingFlags.NonPublic), modes[i], "ID");
+        for (int i = 0; i < modes.Count; i++) {
+            string id = (string) BingoUtils.GetInstanceField(typeof(OuiChapterPanel).GetNestedType("Option", BindingFlags.NonPublic), modes[i], "ID");
             if (id == search) {
                 return i;
             }
@@ -113,8 +113,8 @@ public static class CustomProgression {
 
     private static bool DontAlwaysAdvance(On.Celeste.OuiChapterPanel.orig_IsStart orig, OuiChapterPanel self, Overworld overworld, Overworld.StartMode start) {
         if (SaveData.Instance != null && SaveData.Instance.CurrentSession != null && start == Overworld.StartMode.AreaComplete && BingoModule.SaveData.CustomProgression != ProgressionType.None && SaveData.Instance.LevelSet == "Celeste") {
-            var chstat = ChapterStatuses();
-            var nextlvl = SaveData.Instance.CurrentSession.Area.ID + 1;
+            List<ChapterStatus> chstat = ChapterStatuses();
+            int nextlvl = SaveData.Instance.CurrentSession.Area.ID + 1;
             if (nextlvl >= chstat.Count || chstat[nextlvl].Icon == ChapterIconStatus.Hidden || chstat[nextlvl].Icon == ChapterIconStatus.Skippable) {
                 start = Overworld.StartMode.AreaQuit;
             }
@@ -124,8 +124,8 @@ public static class CustomProgression {
 
     private static void ShowBingoIcon(On.Celeste.OuiFileSelectSlot.orig_Render orig, OuiFileSelectSlot self) {
         if (self.SaveData != null && self.SaveData.HasFlag("BINGO")) {
-            var archie = GFX.Game["ARCHIE"];
-            var ease = Ease.CubeInOut((float) BingoUtils.GetInstanceField(typeof(OuiFileSelectSlot), self, "highlightEase"));
+            MTexture archie = GFX.Game["ARCHIE"];
+            float ease = Ease.CubeInOut((float) BingoUtils.GetInstanceField(typeof(OuiFileSelectSlot), self, "highlightEase"));
             archie.Draw(self.Position + new Vector2(0, -10f) + new Vector2(-800f, 0f) * ease, new Vector2(), Color.White, 0.25f, 0f, SpriteEffects.None);
             self.AssistModeEnabled = false;
             self.VariantModeEnabled = false;
@@ -147,7 +147,7 @@ public static class CustomProgression {
         if (SaveData.Instance == null) {
             orig(self);
         } else {
-            var origUnlock = SaveData.Instance.UnlockedAreas_Safe;
+            int origUnlock = SaveData.Instance.UnlockedAreas_Safe;
             if (BingoModule.Settings.Enabled && BingoModule.SaveData.CustomProgression != ProgressionType.None) {
                 SaveData.Instance.UnlockedAreas_Safe = self.Area;
             }
@@ -157,8 +157,8 @@ public static class CustomProgression {
     }
 
     public static void RegisterEnteringChapter(On.Celeste.SaveData.orig_StartSession startSession, SaveData saveData, Session session) {
-        var areas = BingoModule.SaveData.EnteredAreas;
-        var currentArea = session.Area.ID;
+        List<int> areas = BingoModule.SaveData.EnteredAreas;
+        int currentArea = session.Area.ID;
         if (!areas.Contains(currentArea))
             areas.Add(currentArea);
         startSession(saveData, session);
@@ -166,7 +166,7 @@ public static class CustomProgression {
 
     public static void CustomLevelUnlock(On.Celeste.SaveData.orig_RegisterCompletion register, SaveData saveData, Session session) {
         if (saveData.LevelSet == "Celeste") {
-            var areas = BingoModule.SaveData.ClearedAreas;
+            List<int> areas = BingoModule.SaveData.ClearedAreas;
             if (!areas.Contains(session.Area.ID)) {
                 areas.Add(session.Area.ID);
             }
@@ -204,13 +204,13 @@ public static class CustomProgression {
         bool menuLeft = false;
         bool menuRight = false;
         int newArea = -1;
-        var bestUnlocked = 0;
+        int bestUnlocked = 0;
         SaveData.Instance.AssistMode = false;
 
-        var specialHide = c[0].IsHidden || !((Engine.Scene as Overworld).Current is OuiChapterSelect);
+        bool specialHide = c[0].IsHidden || (Engine.Scene as Overworld).Current is not OuiChapterSelect;
 
-        var statuses = ChapterStatuses();
-        for (var i = 1; i <= 10; i++) {
+        List<ChapterStatus> statuses = ChapterStatuses();
+        for (int i = 1; i <= 10; i++) {
             switch (statuses[i].Icon) {
             case ChapterIconStatus.Hidden:
                 if (!c[i].IsHidden) {
@@ -253,7 +253,7 @@ public static class CustomProgression {
 
         if (select.Focused && display && !disable && delay <= Engine.DeltaTime) {
             if (Input.MenuLeft.Pressed) {
-                for (var i = b - 1; i >= 0; i--) {
+                for (int i = b - 1; i >= 0; i--) {
                     if (statuses[i].Icon != ChapterIconStatus.Hidden) {
                         menuLeft = true;
                         newArea = i;
@@ -263,7 +263,7 @@ public static class CustomProgression {
                 }
             }
             if (Input.MenuRight.Pressed) {
-                for (var i = b + 1; i <= 10; i++) {
+                for (int i = b + 1; i <= 10; i++) {
                     if (statuses[i].Icon != ChapterIconStatus.Hidden) {
                         menuRight = true;
                         newArea = i;
@@ -274,7 +274,7 @@ public static class CustomProgression {
             }
         }
 
-        var saved = SaveData.Instance.AssistMode;
+        bool saved = SaveData.Instance.AssistMode;
         SaveData.Instance.AssistMode = false;
         if (b >= 9 && c[8].IsHidden && !Input.MenuUp.Pressed && !Input.MenuDown.Pressed) {
             select.orig_Update();
@@ -345,12 +345,12 @@ public static class CustomProgression {
     }
 
     private static void CustomModeUnlock(On.Celeste.OuiChapterPanel.orig_Reset orig, OuiChapterPanel self) {
-        var reveal = false;
+        bool reveal = false;
         AreaMode? mode = null;
-        var origCheat = SaveData.Instance.CheatMode;
+        bool origCheat = SaveData.Instance.CheatMode;
         if (BingoModule.SaveData.CustomProgression != ProgressionType.None && SaveData.Instance.LevelSet == "Celeste") {
             SaveData.Instance.CheatMode = true;
-            var st = SaveData.Instance.CurrentSession_Safe?.OldStats;
+            AreaStats st = SaveData.Instance.CurrentSession_Safe?.OldStats;
             if (st != null) {
                 reveal = !st.Cassette && SaveData.Instance.Areas_Safe[SaveData.Instance.LastArea_Safe.ID].Cassette;
                 mode = SaveData.Instance.LastArea_Safe.Mode;
@@ -361,8 +361,8 @@ public static class CustomProgression {
         if (BingoModule.SaveData.CustomProgression != ProgressionType.None && SaveData.Instance.LevelSet == "Celeste") {
             SaveData.Instance.CheatMode = origCheat;
 
-            var status = ChapterStatuses()[SaveData.Instance.LastArea_Safe.ID];
-            var modes = (System.Collections.IList) BingoUtils.GetInstanceField(typeof(OuiChapterPanel), self, "modes");
+            ChapterStatus status = ChapterStatuses()[SaveData.Instance.LastArea_Safe.ID];
+            var modes = (IList) BingoUtils.GetInstanceField(typeof(OuiChapterPanel), self, "modes");
             if (modes.Count != 1) {
                 if (!status.C) {
                     modes.RemoveAt(reveal ? 1 : 2);
@@ -394,22 +394,22 @@ public static class CustomProgression {
     public static List<ChapterStatus> ChapterStatuses() {
         var result = new List<ChapterStatus>();
         result.Add(new ChapterStatus { Icon = ChapterIconStatus.Shown, A = true });
-        var cheat = SaveData.Instance.CheatMode || BingoModule.SaveData.CustomProgression == ProgressionType.CheatMode;
-        var defaultIcon = cheat ? ChapterIconStatus.Shown : ChapterIconStatus.Hidden;
-        for (var i = 1; i <= 10; i++) {
+        bool cheat = SaveData.Instance.CheatMode || BingoModule.SaveData.CustomProgression == ProgressionType.CheatMode;
+        ChapterIconStatus defaultIcon = cheat ? ChapterIconStatus.Shown : ChapterIconStatus.Hidden;
+        for (int i = 1; i <= 10; i++) {
             result.Add(new ChapterStatus { Icon = defaultIcon, A = true, B = cheat || SaveData.Instance.Areas[i].Cassette, C = i != 8 && i != 10 && (cheat || SaveData.Instance.UnlockedModes > 2) });
         }
         if (cheat) {
             return result;
         }
 
-        foreach (var i in BingoModule.SaveData.ClearedAreas) {
+        foreach (int i in BingoModule.SaveData.ClearedAreas) {
             result[i].Icon = ChapterIconStatus.Shown;
         }
-        var levels = BingoModule.SaveData.ClearedAreas;
-        var skipped = BingoModule.SaveData.SkipUsed;
-        var canUseCore = levels.Contains(9);
-        var areas = SaveData.Instance.Areas;
+        List<int> levels = BingoModule.SaveData.ClearedAreas;
+        int skipped = BingoModule.SaveData.SkipUsed;
+        bool canUseCore = levels.Contains(9);
+        List<AreaStats> areas = SaveData.Instance.Areas;
 
         switch (BingoModule.SaveData.CustomProgression) {
         case ProgressionType.TournamentStandard:
@@ -446,7 +446,7 @@ public static class CustomProgression {
                 result[8].Icon = ChapterIconStatus.Excited;
             }
             if (BingoModule.SaveData.SkipUsed == -1) {
-                for (var i = 0; i <= 10; i++) {
+                for (int i = 0; i <= 10; i++) {
                     if (result[i].Icon == ChapterIconStatus.Hidden) {
                         result[i].Icon = ChapterIconStatus.Skippable;
                         break;
@@ -497,7 +497,7 @@ public static class CustomProgression {
             break;
         case ProgressionType.RockyRoad:
             for (int j = 1; j <= 9; j++) {
-                var i = j - 1;
+                int i = j - 1;
                 if (j == 8) {
                     result[8].A = levels.Contains(7);
                     continue;
@@ -565,7 +565,7 @@ public static class CustomProgression {
                 result[8].Icon = ChapterIconStatus.Shown;
             }
             if (BingoModule.SaveData.SkipUsed == -1) {
-                for (var i = 0; i <= 10; i++) {
+                for (int i = 0; i <= 10; i++) {
                     if (result[i].Icon == ChapterIconStatus.Hidden) {
                         result[i].Icon = ChapterIconStatus.Skippable;
                         break;
@@ -581,8 +581,8 @@ public static class CustomProgression {
                 .Except(levels)
                 .Where(l => l != 6 && l != 9 && l != 10)
                 .ToList();
-            var usedSkipsNumber = skipped == -1 ? 0 : 1;
-            for (var i = 0; i <= 8; i++) {
+            int usedSkipsNumber = skipped == -1 ? 0 : 1;
+            for (int i = 0; i <= 8; i++) {
                 if (i == 2 || i == 6)
                     continue;
                 if (enteredNotClearedLevels.Count <= usedSkipsNumber && i != 8 && levels.Contains(1) == levels.Contains(2))
@@ -592,7 +592,7 @@ public static class CustomProgression {
                 else
                     result[i].Icon = ChapterIconStatus.Hidden;
             }
-            for (var i = 0; i <= 8; i++) {
+            for (int i = 0; i <= 8; i++) {
                 if (i == 6 || enteredNotClearedLevels.Contains(i) || levels.Contains(i) || i == skipped)
                     result[i].Icon = ChapterIconStatus.Shown;
             }
@@ -619,15 +619,15 @@ public static class CustomProgression {
         if (!cursor.TryGotoNext(MoveType.Before, instr => instr.MatchStfld<HeartGemDoor>("Requires"))) {
             throw new Exception("Couldn't patch heart door");
         }
-        cursor.EmitDelegate<Func<int, int>>(CheckRequiredHearts);
+        cursor.EmitDelegate(CheckRequiredHearts);
     }
 
     private static int CheckRequiredHearts(int orig) {
         Logger.Log(LogLevel.Warn, "DEBUG", Engine.Scene.ToString());
         Logger.Log(LogLevel.Warn, "DEBUG", Engine.NextScene.ToString());
-        var lvl = Engine.Scene as Level ?? Engine.NextScene as Level;
-        var loader = Engine.Scene as LevelLoader ?? Engine.NextScene as LevelLoader;
-        var editor = Engine.Scene as MapEditor ?? Engine.NextScene as MapEditor;
+        Level lvl = Engine.Scene as Level ?? Engine.NextScene as Level;
+        LevelLoader loader = Engine.Scene as LevelLoader ?? Engine.NextScene as LevelLoader;
+        MapEditor editor = Engine.Scene as MapEditor ?? Engine.NextScene as MapEditor;
         AreaKey area;
         if (lvl != null) {
             area = lvl.Session.Area;

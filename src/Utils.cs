@@ -30,5 +30,4 @@ public static class BingoUtils {
         MethodInfo method = type.GetMethod(methodName, bindFlags);
         return method;
     }
-
 }

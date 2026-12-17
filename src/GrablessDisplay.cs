@@ -8,7 +8,7 @@ public class GrablessDisplay : Entity {
     private MTexture image;
     public GrablessDisplay() : base() {
         image = GFX.Gui["cs_variantmode"];
-        Tag = (Tags.HUD | Tags.Global | Tags.Persistent | Tags.PauseUpdate | Tags.TransitionUpdate);
+        Tag = Tags.HUD | Tags.Global | Tags.Persistent | Tags.PauseUpdate | Tags.TransitionUpdate;
         Depth = -99;
         X = 30;
         Y = 30;//1050;
