@@ -16,20 +16,20 @@ public static class Counting {
     }
 
     public static void CreateDisplayEntities() {
-        if (BingoModule.CurrentLevel == null) return;
+        if (ITJBingoModule.CurrentLevel == null) return;
 
-        BingoModule.CurrentLevel.Entities.FindFirst<TotalStrawberriesDisplay>()?.RemoveSelf();
-        BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 0 * 78f, CheckBerries, 0, GFX.Gui["collectables/strawberry"]));
-        BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 1 * 78f, CheckWingedBerries, 0, GFX.Game["ITJBingo/wings02"]));
-        BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 2 * 78f, CheckSeedBerries, 0, GFX.Game["ITJBingo/seed00"]));
-        BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 3 * 78f, CheckCassettes, 1, GFX.Gui["collectables/cassette"]));
-        BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 4 * 78f, CheckBlueHearts, 1, GFX.Gui["collectables/heartgem/0/spin00"]));
-        BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 5 * 78f, CheckRedHearts, 1, GFX.Gui["collectables/heartgem/1/spin00"]));
-        BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 6 * 78f, CheckYellowHearts, 1, GFX.Gui["collectables/heartgem/2/spin00"]));
-        BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 7 * 78f, CheckPiranhaPlants, 0, GFX.Game["ITJBingo/Bitey00"]));
-        BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 8 * 78f, CheckBinoculars, 2, GFX.Game["ITJBingo/lookout05"]));
-        BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 9 * 78f, CheckComfs, 2, GFX.Game["ITJBingo/duck"]));
-        BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 10 * 78f, CheckPots, 2, GFX.Game["ITJBingo/breakpotidle"]));
+        ITJBingoModule.CurrentLevel.Entities.FindFirst<TotalStrawberriesDisplay>()?.RemoveSelf();
+        ITJBingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 0 * 78f, CheckBerries, 0, GFX.Gui["collectables/strawberry"]));
+        ITJBingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 1 * 78f, CheckWingedBerries, 0, GFX.Game["ITJBingo/wings02"]));
+        ITJBingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 2 * 78f, CheckSeedBerries, 0, GFX.Game["ITJBingo/seed00"]));
+        ITJBingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 3 * 78f, CheckCassettes, 1, GFX.Gui["collectables/cassette"]));
+        ITJBingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 4 * 78f, CheckBlueHearts, 1, GFX.Gui["collectables/heartgem/0/spin00"]));
+        ITJBingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 5 * 78f, CheckRedHearts, 1, GFX.Gui["collectables/heartgem/1/spin00"]));
+        ITJBingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 6 * 78f, CheckYellowHearts, 1, GFX.Gui["collectables/heartgem/2/spin00"]));
+        ITJBingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 7 * 78f, CheckPiranhaPlants, 0, GFX.Game["ITJBingo/Bitey00"]));
+        ITJBingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 8 * 78f, CheckBinoculars, 2, GFX.Game["ITJBingo/lookout05"]));
+        ITJBingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 9 * 78f, CheckComfs, 2, GFX.Game["ITJBingo/duck"]));
+        ITJBingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 10 * 78f, CheckPots, 2, GFX.Game["ITJBingo/breakpotidle"]));
 
         // BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 8 * 78f, CheckSeekersHit, 0, GFX.Game["predator61"]));
         // BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 9 * 78f, CheckOshiroHits, 0, GFX.Game["boss35"]));
@@ -38,13 +38,13 @@ public static class Counting {
     }
 
     public static void DestroyDisplayEntities() {
-        if (BingoModule.CurrentLevel == null) return;
+        if (ITJBingoModule.CurrentLevel == null) return;
 
-        List<Entity> entities = BingoModule.CurrentLevel.Tracker.GetEntities<TotalCollectableDisplay>();
+        List<Entity> entities = ITJBingoModule.CurrentLevel.Tracker.GetEntities<TotalCollectableDisplay>();
         foreach (Entity entity in entities) {
-            BingoModule.CurrentLevel.Remove(entity);
+            ITJBingoModule.CurrentLevel.Remove(entity);
         }
-        BingoModule.CurrentLevel.Add(BingoModule.CurrentLevel.strawberriesDisplay);
+        ITJBingoModule.CurrentLevel.Add(ITJBingoModule.CurrentLevel.strawberriesDisplay);
     }
 
     private static int CheckBerries() {
@@ -52,11 +52,11 @@ public static class Counting {
     }
 
     private static int CheckWingedBerries() {
-        return BingoModule.SaveData.WingedBerries;
+        return ITJBingoModule.SaveData.WingedBerries;
     }
 
     private static int CheckSeedBerries() {
-        return BingoModule.SaveData.SeededBerries;
+        return ITJBingoModule.SaveData.SeededBerries;
     }
 
     private static int CheckCassettes() {
@@ -96,19 +96,19 @@ public static class Counting {
     }
 
     private static int CheckPiranhaPlants() {
-        return BingoModule.SaveData.PlantsHit;
+        return ITJBingoModule.SaveData.PlantsHit;
     }
 
     private static int CheckBinoculars() {
-        return BingoModule.SaveData.BinocularsList.Count;
+        return ITJBingoModule.SaveData.BinocularsList.Count;
     }
 
     private static int CheckComfs() {
-        return BingoModule.SaveData.ComfsList.Count;
+        return ITJBingoModule.SaveData.ComfsList.Count;
     }
 
     private static int CheckPots() {
-        return BingoModule.SaveData.PotsSmashed;
+        return ITJBingoModule.SaveData.PotsSmashed;
     }
 
 #pragma warning disable CL0003
@@ -119,7 +119,7 @@ public static class Counting {
             Level level = stats.Scene as Level;
             AreaKey area = level.Session.Area;
             AreaModeStats areaModeStats = SaveData.Instance.Areas_Safe[area.ID].Modes[(int) area.Mode];
-            bool flag2 = areaModeStats.Completed || SaveData.Instance.CheatMode || SaveData.Instance.DebugMode || BingoModule.Settings.Enabled;
+            bool flag2 = areaModeStats.Completed || SaveData.Instance.CheatMode || SaveData.Instance.DebugMode || ITJBingoModule.Settings.Enabled;
             if (flag2) {
                 ModeProperties modeProperties = AreaData.Get(area).Mode[(int) area.Mode];
                 int totalStrawberries = modeProperties.TotalStrawberries;
@@ -184,7 +184,7 @@ public static class Counting {
                         foreach (EntityID berry in SaveData.Instance.Areas_Safe[1].Modes[0].Strawberries)
                             if (berry.ToString() == "end:4")
                                 ownedBerries++;
-                    if (BingoModule.Settings.Enabled)
+                    if (ITJBingoModule.Settings.Enabled)
                         ActiveFont.DrawOutline(ownedBerries.ToString(), new Vector2(1920f / 2, 1053f + (1f - num) * 80f), new Vector2(0.5f, 0.5f), new Vector2(.7f, .7f), Color.White, 1.5f, Color.Black);
                 }
 
@@ -201,6 +201,6 @@ public static class Counting {
     }
 
     private static bool CheckDrawCheckpoint(bool a) {
-        return BingoModule.Settings.Enabled || a;
+        return ITJBingoModule.Settings.Enabled || a;
     }
 }

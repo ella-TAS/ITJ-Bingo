@@ -38,7 +38,6 @@ public class OuiJournalBinoculars : OuiJournalPage {
                         array[j] = false;
                     }
                 }
-
             }
         }
 
@@ -89,14 +88,14 @@ public class OuiJournalBinoculars : OuiJournalPage {
     }
 
     public static void BinocularJournal(OuiJournal journal, Oui from) {
-        if (!BingoModule.Settings.Enabled)
+        if (!ITJBingoModule.Settings.Enabled)
             return;
         int newIndex = 2;
         foreach (OuiJournalPage page in journal.Pages) {
             if (page.PageIndex >= newIndex)
                 page.PageIndex++;
         }
-        OuiJournalBinoculars newPage = new OuiJournalBinoculars(journal, BingoModule.SaveData.BinocularsList);
+        OuiJournalBinoculars newPage = new OuiJournalBinoculars(journal, ITJBingoModule.SaveData.BinocularsList);
         newPage.PageIndex = newIndex;
         journal.Pages.Insert(newIndex, newPage);
     }

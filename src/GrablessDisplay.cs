@@ -18,7 +18,7 @@ public class GrablessDisplay : Entity {
     public override void Update() {
         base.Update();
         if (SaveData.Instance != null)
-            Visible = SaveData.Instance.Assists.NoGrabbing && BingoModule.Settings.Enabled;
+            Visible = SaveData.Instance.Assists.NoGrabbing && ITJBingoModule.Settings.Enabled;
     }
 
     public override void Render() {

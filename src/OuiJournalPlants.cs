@@ -91,14 +91,14 @@ public class OuiJournalPlants : OuiJournalPage {
     }
 
     public static void PlantJournal(OuiJournal journal, Oui from) {
-        if (!BingoModule.Settings.Enabled)
+        if (!ITJBingoModule.Settings.Enabled)
             return;
         int newIndex = 2;
         foreach (OuiJournalPage page in journal.Pages) {
             if (page.PageIndex >= newIndex)
                 page.PageIndex++;
         }
-        OuiJournalPlants newPage = new OuiJournalPlants(journal, BingoModule.SaveData.PlantsList);
+        OuiJournalPlants newPage = new OuiJournalPlants(journal, ITJBingoModule.SaveData.PlantsList);
         newPage.PageIndex = newIndex;
         journal.Pages.Insert(newIndex, newPage);
     }

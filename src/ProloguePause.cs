@@ -11,7 +11,7 @@ public static class ProloguePause {
 
     public static void DisableProloguePause(On.Celeste.CutsceneEntity.orig_Start onBegin, CutsceneEntity cutscene) {
         onBegin(cutscene);
-        if (cutscene.Level.Session.Area.SID == "Into The Jungle/ch0" && BingoModule.Settings.Enabled && BingoModule.Settings.PreventPrologueCutsceneSkips) {
+        if (cutscene.Level.Session.Area.SID == "Into The Jungle/ch0" && ITJBingoModule.Settings.Enabled && ITJBingoModule.Settings.PreventPrologueCutsceneSkips) {
             cutscene.Level.PauseLock = true;
         }
     }

@@ -1,6 +1,6 @@
 ﻿namespace Celeste.Mod.ITJBingo;
 
-public class BingoSaveData : EverestModuleSaveData {
+public class ITJBingoSaveData : EverestModuleSaveData {
     public ProgressionType CustomProgression = ProgressionType.None;
     public int PlantsHit = 0;
     public int PotsSmashed = 0;

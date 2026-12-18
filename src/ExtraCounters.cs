@@ -23,7 +23,7 @@ public static class ExtraCounters {
     }
 
     private static void CountBino(On.Celeste.Lookout.orig_Interact orig, Lookout bino, Player player) {
-        List<Binoculars> binos = BingoModule.SaveData.BinocularsList;
+        List<Binoculars> binos = ITJBingoModule.SaveData.BinocularsList;
         AreaKey area = bino.SceneAs<Level>().Session.Area;
 
         bool matchFound = false;
@@ -44,9 +44,9 @@ public static class ExtraCounters {
         bool result = orig(collider, player);
 
         if (result && collider.Entity?.Collider == null && collider?.Entity?.GetType().ToString() == "Celeste.Mod.JungleHelper.Entities.PredatorPlant") {
-            BingoModule.SaveData.PlantsHit++;
+            ITJBingoModule.SaveData.PlantsHit++;
 
-            List<Plants> plants = BingoModule.SaveData.PlantsList;
+            List<Plants> plants = ITJBingoModule.SaveData.PlantsList;
             AreaKey area = player.SceneAs<Level>().Session.Area;
 
             bool matchFound = false;
@@ -70,7 +70,7 @@ public static class ExtraCounters {
         bool result = orig(pot, dist, onCollide, pusher);
 
         if (canBreak && DynamicData.For(pot).Get<bool>("broken")) {
-            BingoModule.SaveData.PotsSmashed++;
+            ITJBingoModule.SaveData.PotsSmashed++;
         }
 
         return result;
@@ -82,7 +82,7 @@ public static class ExtraCounters {
         bool result = orig(pot, dist, onCollide, pusher);
 
         if (canBreak && DynamicData.For(pot).Get<bool>("broken")) {
-            BingoModule.SaveData.PotsSmashed++;
+            ITJBingoModule.SaveData.PotsSmashed++;
         }
 
         return result;
@@ -96,7 +96,7 @@ public static class ExtraCounters {
             && !player.CanUnDuck
             && player.OnGround(3)) {
 
-            List<Comfs> comfs = BingoModule.SaveData.ComfsList;
+            List<Comfs> comfs = ITJBingoModule.SaveData.ComfsList;
             AreaKey area = player.SceneAs<Level>().Session.Area;
 
             bool matchFound = false;
@@ -114,11 +114,11 @@ public static class ExtraCounters {
 
     private static void CountStrawberry(On.Celeste.Strawberry.orig_OnCollect orig, Strawberry berry) {
         if (!berry.collected && !SaveData.Instance.CheckStrawberry(berry.SourceId)) {
-            if (berry.SourceData.Bool("winged")) {
-                BingoModule.SaveData.WingedBerries++;
+            if (berry.SourceData.Bool("winged") || berry.SourceData.Name == "JungleHelper/TreeDepthController") {
+                ITJBingoModule.SaveData.WingedBerries++;
             }
             if ((berry.SourceData.Nodes?.Length ?? 0) > 0) {
-                BingoModule.SaveData.SeededBerries++;
+                ITJBingoModule.SaveData.SeededBerries++;
             }
         }
 

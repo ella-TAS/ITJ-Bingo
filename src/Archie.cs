@@ -53,7 +53,7 @@ public class Archie : Entity {
 
     private static IEnumerator SHOWBINGO(On.Celeste.LevelExit.orig_Routine orig, LevelExit exit) {
         LevelExit.Mode mode = exit.mode;
-        if (!BingoModule.Settings.Enabled || !BingoModule.Settings.SkipChapterComplete || mode != LevelExit.Mode.CompletedInterlude || SaveData.Instance.CurrentSession.Area.ID == 0) {
+        if (!ITJBingoModule.Settings.Enabled || !ITJBingoModule.Settings.SkipChapterComplete || mode != LevelExit.Mode.CompletedInterlude || SaveData.Instance.CurrentSession.Area.ID == 0) {
             yield return new SwapImmediately(orig(exit));
         } else {
             exit.Add(new Archie());
@@ -65,7 +65,7 @@ public class Archie : Entity {
     }
 
     private static void SkipChapterComplete(On.Celeste.LevelExit.orig_ctor orig, LevelExit self, LevelExit.Mode mode, Session session, HiresSnow snow) {
-        if (BingoModule.Settings.Enabled && BingoModule.Settings.SkipChapterComplete && mode == LevelExit.Mode.Completed)
+        if (ITJBingoModule.Settings.Enabled && ITJBingoModule.Settings.SkipChapterComplete && mode == LevelExit.Mode.Completed)
             mode = LevelExit.Mode.CompletedInterlude;
         orig(self, mode, session, snow);
     }

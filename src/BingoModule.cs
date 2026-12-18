@@ -1,17 +1,17 @@
-﻿using Celeste.Mod.Core;
+﻿using System.Reflection;
 
 namespace Celeste.Mod.ITJBingo;
 
-public class BingoModule : EverestModule {
-    public static BingoModule Instance = null!;
-    public BingoModule() {
+public class ITJBingoModule : EverestModule {
+    public static ITJBingoModule Instance = null!;
+    public ITJBingoModule() {
         Instance = this;
     }
 
-    public override Type SettingsType => typeof(BingoSettings);
-    public override Type SaveDataType => typeof(BingoSaveData);
-    public static BingoSettings Settings => (BingoSettings) Instance._Settings;
-    public static BingoSaveData SaveData => (BingoSaveData) Instance._SaveData;
+    public override Type SettingsType => typeof(ITJBingoSettings);
+    public override Type SaveDataType => typeof(ITJBingoSaveData);
+    public static ITJBingoSettings Settings => (ITJBingoSettings) Instance._Settings;
+    public static ITJBingoSaveData SaveData => (ITJBingoSaveData) Instance._SaveData;
     public static Level? CurrentLevel;
 
     public override void Load() {
@@ -32,6 +32,23 @@ public class BingoModule : EverestModule {
 #else
         Logger.SetLogLevel("ITJBingo", LogLevel.Info);
 #endif
+
+        // ITJ always on top of the Mod Options
+        string? modPath = Path.GetFileName(Instance.Metadata.PathArchive);
+        if ((modPath?.Length ?? 0) == 0) {
+            modPath = Path.GetFileName(Instance.Metadata.PathDirectory);
+        }
+        if (Settings.FirstInModOptionsMenu && (modPath?.Length ?? 0) > 0) {
+            Logger.Debug("ITJBingo", modPath);
+            FieldInfo? orderField = typeof(Everest.Loader).GetField("_ModOptionsOrder", BindingFlags.NonPublic | BindingFlags.Static);
+            List<string> modOptionsOrder = (List<string>?) orderField?.GetValue(null) ?? [];
+            modOptionsOrder.Remove(modPath ?? "");
+            if (!modOptionsOrder.Contains("Everest")) {
+                modOptionsOrder.Insert(0, "Everest");
+            }
+            modOptionsOrder.Insert(0, modPath ?? "");
+            orderField?.SetValue(null, modOptionsOrder);
+        }
     }
 
     public override void Unload() {
@@ -86,3 +103,4 @@ public class BingoModule : EverestModule {
         CurrentLevel = null;
     }
 }
+

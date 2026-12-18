@@ -8,15 +8,15 @@ public enum ProgressionType {
     RockyRoad,
 }
 
-public class BingoSettings : EverestModuleSettings {
+public class ITJBingoSettings : EverestModuleSettings {
     private bool enabled = true;
     public bool Enabled {
         get => enabled;
         set {
-            if (value && BingoModule.CurrentLevel != null) {
-                BingoModule.LevelSetup();
+            if (value && ITJBingoModule.CurrentLevel != null) {
+                ITJBingoModule.LevelSetup();
             } else {
-                BingoModule.LevelTeardown(); enabled = value;
+                ITJBingoModule.LevelTeardown(); enabled = value;
             }
         }
     }
@@ -28,6 +28,9 @@ public class BingoSettings : EverestModuleSettings {
     public bool SkipChapterComplete { get; set; } = true;
 
     public bool HideVariantsExceptGrabless { get; set; } = true;
+
+    [SettingSubText("Requires restart to apply")]
+    public bool FirstInModOptionsMenu { get; set; } = true;
 
     // [SettingRange(0, 23)]
     // public int CoreCHearts { get; set; } = 23;

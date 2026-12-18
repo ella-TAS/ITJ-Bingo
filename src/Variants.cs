@@ -12,7 +12,7 @@ public static class Variants {
     }
 
     private static void CustomVariantMode(On.Celeste.Level.orig_VariantMode orig, Level self, int returnIndex, bool minimal) {
-        if (BingoModule.Settings.Enabled && BingoModule.Settings.HideVariantsExceptGrabless) {
+        if (ITJBingoModule.Settings.Enabled && ITJBingoModule.Settings.HideVariantsExceptGrabless) {
             self.Paused = true;
             TextMenu menu = new TextMenu();
             menu.Add(new TextMenu.Header(Dialog.Clean("MENU_VARIANT_TITLE", null)));
