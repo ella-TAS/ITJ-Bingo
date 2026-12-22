@@ -15,6 +15,7 @@ public class ITJBingoModule : EverestModule {
     public static Level? CurrentLevel;
 
     public override void Load() {
+        OuiJournalComfs.Load();
         OuiJournalBinoculars.Load();
         OuiJournalPlants.Load();
         ProloguePause.Load();
@@ -39,7 +40,6 @@ public class ITJBingoModule : EverestModule {
             modPath = Path.GetFileName(Instance.Metadata.PathDirectory);
         }
         if (Settings.FirstInModOptionsMenu && (modPath?.Length ?? 0) > 0) {
-            Logger.Debug("ITJBingo", modPath);
             FieldInfo? orderField = typeof(Everest.Loader).GetField("_ModOptionsOrder", BindingFlags.NonPublic | BindingFlags.Static);
             List<string> modOptionsOrder = (List<string>?) orderField?.GetValue(null) ?? [];
             modOptionsOrder.Remove(modPath ?? "");
@@ -52,6 +52,7 @@ public class ITJBingoModule : EverestModule {
     }
 
     public override void Unload() {
+        OuiJournalComfs.Unload();
         OuiJournalBinoculars.Unload();
         OuiJournalPlants.Unload();
         ProloguePause.Unload();

@@ -13,7 +13,7 @@
         },
         {
             "label": "release build",
-            "command": "rm -f *.zip;rm -rf bin obj;dotnet build -c Release;rm bin/*.json",
+            "command": "rm -rf *.zip bin obj;dotnet build -c Release;rm bin/*.json;zip -r -9 ITJBingo.zip bin Dialog Graphics everest.yaml README.md",
             "type": "shell",
             "group": {
                 "kind": "build",

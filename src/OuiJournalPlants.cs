@@ -30,7 +30,7 @@ public class OuiJournalPlants : OuiJournalPage {
                 for (int j = 0; j < 3; j++) {
                     int num = CountPlants(areaStats.SID, j);
                     bool flag2 = num > 0;
-                    if (areaStats.SID.StartsWith("Into The Jungle/") && (areaStats.SID.EndsWith('3') || (areaStats.SID.EndsWith('4') && j != 2))) {
+                    if (areaStats.LevelSet == Progression.ITJ_LEVEL_SET && (areaStats.SID.EndsWith('3') || (areaStats.SID.EndsWith('4') && j != 2))) {
                         row.Add(new TextCell("-", TextJustify, 0.5f, TextColor, 0f, false));
                     } else if (flag2) {
                         row.Add(new TextCell(Dialog.Deaths(num), TextJustify, 0.5f, TextColor, 0f, false));
