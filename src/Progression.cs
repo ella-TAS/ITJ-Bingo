@@ -120,7 +120,7 @@ public static class Progression {
     }
 
     private static void ShowBingoIcon(On.Celeste.OuiFileSelectSlot.orig_Render orig, OuiFileSelectSlot self) {
-        if (self.SaveData != null && self.SaveData.HasFlag("BINGO")) {
+        if (self.SaveData != null && self.SaveData.HasFlag("ITJBINGO")) {
             MTexture archie = GFX.Game["ITJBingo/ARCHIE"];
             float ease = Ease.CubeInOut(self.highlightEase);
             archie.Draw(self.Position + new Vector2(0, -10f) + new Vector2(-800f, 0f) * ease, new Vector2(), Color.White, 0.25f, 0f, SpriteEffects.None);
@@ -147,7 +147,7 @@ public static class Progression {
         orig(self);
         if (ITJBingoModule.Settings.Enabled && SaveData.Instance.LastArea_Safe.LevelSet == ITJ_LEVEL_SET) {
             ITJBingoModule.SaveData.CustomProgression = ITJBingoModule.Settings.CustomProgression;
-            SaveData.Instance.SetFlag("BINGO");
+            SaveData.Instance.SetFlag("ITJBINGO");
             if (ITJBingoModule.SaveData.CustomProgression == ProgressionType.CheatMode) {
                 SaveData.Instance.CheatMode = true;
             }

@@ -15,9 +15,11 @@ public class ITJBingoSaveData : EverestModuleSaveData {
 }
 
 public class Binoculars {
-    public string areaSID;
-    public int areaMode;
-    public string binoKey;
+    public string areaSID = null!;
+    public int areaMode = -1;
+    public string binoKey = null!;
+
+    public Binoculars() { }
 
     public Binoculars(AreaKey lv, EntityID binoID) {
         areaSID = lv.SID;
@@ -33,9 +35,11 @@ public class Binoculars {
 }
 
 public class Plants {
-    public string areaSID;
-    public int areaMode;
-    public string plantKey;
+    public string areaSID = null!;
+    public int areaMode = -1;
+    public string plantKey = null!;
+
+    public Plants() { }
 
     public Plants(AreaKey lv, EntityID plantID) {
         areaSID = lv.SID;
@@ -51,9 +55,11 @@ public class Plants {
 }
 
 public class Comfs {
-    public string areaSID;
-    public int areaMode;
-    public string triggerKey;
+    public string areaSID = null!;
+    public int areaMode = -1;
+    public string triggerKey = null!;
+
+    public Comfs() { }
 
     public Comfs(AreaKey lv, EntityID triggerID) {
         areaSID = lv.SID;

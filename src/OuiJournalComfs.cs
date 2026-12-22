@@ -19,10 +19,6 @@ public class OuiJournalComfs : OuiJournalPage {
         foreach (AreaStats areaStats in SaveData.Instance.Areas_Safe) {
             AreaData areaData = AreaData.Get(areaStats.ID_Safe);
 
-            if (areaData.ID > SaveData.Instance.UnlockedAreas_Safe) {
-                break;
-            }
-
             bool interlude = areaData.Interlude_Safe;
             if (!interlude) {
                 int binosHere = CountComfs(areaData.SID);
