@@ -46,24 +46,10 @@ public class OuiJournalPlants : OuiJournalPage {
 
         table.AddRow();
         Row totalsRow = table.AddRow().Add(new TextCell("TOTALS", new Vector2(1f, 0.5f), 0.7f, TextColor, 0f, false));
-        for (int j = 0; j < 3; j++)
+        for (int j = 0; j < 3; j++) {
             totalsRow.Add(new TextCell(array2[j].ToString(), TextJustify, 0.6f, TextColor, 0f, false));
-
-        bool flag4 = array[0] || array[1] || array[2];
-        if (flag4) {
-            table.AddRow();
-            Row row2 = table.AddRow();
-            row2.Add(new TextCell(Dialog.Clean("journal_totals", null), new Vector2(1f, 0.5f), 0.7f, TextColor, 0f, false));
-            for (int k = 0; k < 3; k++) {
-                row2.Add(new TextCell(Dialog.Deaths(array2[k]), TextJustify, 0.6f, TextColor, 0f, false));
-            }
-            bool flag5 = array[0] && array[1] && array[2];
-            if (flag5) {
-                TextCell textCell = new TextCell(Dialog.Deaths(array2[0] + array2[1] + array2[2]), TextJustify, 0.6f, TextColor, 0f, false);
-                textCell.SpreadOverColumns = 3;
-                table.AddRow().Add(new TextCell(Dialog.Clean("journal_grandtotal", null), new Vector2(1f, 0.5f), 0.7f, TextColor, 0f, false)).Add(textCell);
-            }
         }
+        table.AddRow();
     }
 
     private int CountPlants(string stage, int mode) {

@@ -14,7 +14,6 @@ public class OuiJournalComfs : OuiJournalPage {
         comfsList = comfs;
         table = new Table().AddColumn(new TextCell("RECORDS:\nCOMFY SPOTS", new Vector2(1f, 0.5f), 0.7f, TextColor, 300f, false));
         table.AddColumn(new TextCell("A-Side", TextJustify, 0.6f, TextColor, 240f, false));
-        table.AddColumn(new TextCell("Total", TextJustify, 0.6f, TextColor, 240f, false));
 
         foreach (AreaStats areaStats in SaveData.Instance.Areas_Safe) {
             AreaData areaData = AreaData.Get(areaStats.ID_Safe);
@@ -29,15 +28,14 @@ public class OuiJournalComfs : OuiJournalPage {
 
                 Row row = table.AddRow();
                 row.Add(new TextCell(Dialog.Clean(areaData.Name, null), new Vector2(1f, 0.5f), 0.6f, TextColor, 0f, false));
-                row.Add(new TextCell(Dialog.Deaths(binosHere), TextJustify, 0.5f, TextColor, 0f, false));
-                row.Add(new TextCell(Dialog.Deaths(totals[chNum]), TextJustify, 0.5f, TextColor, 0f, false));
+                row.Add(new TextCell($"{binosHere} / {totals[chNum]}", TextJustify, 0.5f, TextColor, 0f, false));
             }
         }
 
         table.AddRow();
         Row totalsRow = table.AddRow().Add(new TextCell("TOTALS", new Vector2(1f, 0.5f), 0.7f, TextColor, 0f, false));
-        totalsRow.Add(new TextCell(Dialog.Deaths(comfs.Count), TextJustify, 0.6f, TextColor, 0f, false));
-        totalsRow.Add(new TextCell(Dialog.Deaths(totals.Sum()), TextJustify, 0.6f, TextColor, 0f, false));
+        totalsRow.Add(new TextCell($"{comfs.Count} / {totals.Sum()}", TextJustify, 0.6f, TextColor, 0f, false));
+        table.AddRow();
     }
 
     private int CountComfs(string stage) {
