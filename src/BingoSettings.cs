@@ -21,7 +21,7 @@ public class ITJBingoSettings : EverestModuleSettings {
         }
     }
 
-    public ProgressionType CustomProgression { get; set; } = ProgressionType.Standard;
+    public ProgressionType DefaultProgression { get; set; } = ProgressionType.Standard;
 
     public bool PreventPrologueCutsceneSkips { get; set; } = true;
 

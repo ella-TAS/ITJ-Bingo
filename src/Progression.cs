@@ -6,7 +6,6 @@ using Monocle;
 using MonoMod.RuntimeDetour;
 using MonoMod.Utils;
 using System.Reflection;
-using System.Text;
 
 namespace Celeste.Mod.ITJBingo;
 
@@ -33,7 +32,7 @@ public static class Progression {
         On.Celeste.OuiFileSelectSlot.Render += ShowBingoIcon;
         On.Celeste.OuiChapterPanel.Reset += CustomModeUnlock;
         On.Celeste.OuiChapterPanel.IsStart += DontAlwaysAdvance;
-        On.Celeste.OuiFileSelectSlot.CreateButtons += DefaultSelectITJ;
+        On.Celeste.OuiFileSelectSlot.CreateButtons += SelectITJAndAddProgressionButton;
 
         ModeSetterHook = new Hook(
             typeof(OuiChapterPanel).GetProperty("option", BindingFlags.Instance | BindingFlags.NonPublic).GetSetMethod(true),
@@ -56,7 +55,7 @@ public static class Progression {
         On.Celeste.OuiFileSelectSlot.Render -= ShowBingoIcon;
         On.Celeste.OuiChapterPanel.Reset -= CustomModeUnlock;
         On.Celeste.OuiChapterPanel.IsStart -= DontAlwaysAdvance;
-        On.Celeste.OuiFileSelectSlot.CreateButtons -= DefaultSelectITJ;
+        On.Celeste.OuiFileSelectSlot.CreateButtons -= SelectITJAndAddProgressionButton;
 
         ModeSetterHook?.Dispose();
         ModeSetterHook = null;
@@ -130,7 +129,7 @@ public static class Progression {
         orig(self);
     }
 
-    private static void DefaultSelectITJ(On.Celeste.OuiFileSelectSlot.orig_CreateButtons orig, OuiFileSelectSlot self) {
+    private static void SelectITJAndAddProgressionButton(On.Celeste.OuiFileSelectSlot.orig_CreateButtons orig, OuiFileSelectSlot self) {
         string defaultBefore = CoreModule.Settings.DefaultStartingLevelSet;
         if (ITJBingoModule.Settings.Enabled) {
             CoreModule.Settings.DefaultStartingLevelSet = ITJ_LEVEL_SET;
@@ -140,13 +139,18 @@ public static class Progression {
 
         if (ITJBingoModule.Settings.Enabled) {
             CoreModule.Settings.DefaultStartingLevelSet = defaultBefore;
+
+            if (!self.Exists) {
+                self.buttons.Add(new OuiFileSelectSlotProgressionPicker(self));
+            }
         }
     }
 
     private static void AssignFileProgression(On.Celeste.OuiFileSelectSlot.orig_OnNewGameSelected orig, OuiFileSelectSlot self) {
         orig(self);
         if (ITJBingoModule.Settings.Enabled && SaveData.Instance.LastArea_Safe.LevelSet == ITJ_LEVEL_SET) {
-            ITJBingoModule.SaveData.CustomProgression = ITJBingoModule.Settings.CustomProgression;
+            OuiFileSelectSlotProgressionPicker? progressionPicker = self.buttons.FirstOrDefault(b => b is OuiFileSelectSlotProgressionPicker) as OuiFileSelectSlotProgressionPicker;
+            ITJBingoModule.SaveData.CustomProgression = progressionPicker?.Progression ?? ITJBingoModule.Settings.DefaultProgression;
             SaveData.Instance.SetFlag("ITJBINGO");
             if (ITJBingoModule.SaveData.CustomProgression == ProgressionType.CheatMode) {
                 SaveData.Instance.CheatMode = true;
